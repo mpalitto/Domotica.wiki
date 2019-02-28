@@ -1,4 +1,6 @@
-P12 could also work in wireless mesh overcoming possible WIFI signal blackout areas.
+Right now the RF receiver is implemented using and Arduino YUN...
+The idea is to replace it with a ESP12 nodeMCU which is much less expensive and could be cloned. Having more receivers spread out in the home could in theory give better reception.
+ESP12 could also work in wireless mesh overcoming possible WIFI signal blackout areas.
 
 
 MULTIPLE RECEIVERs:
