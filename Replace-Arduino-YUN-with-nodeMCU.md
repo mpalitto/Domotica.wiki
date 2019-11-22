@@ -18,11 +18,12 @@ Once the new receiver connects to Linux Server, the Linux Server will initiate a
 This will allow the Linux Server (client) to send a broadcast UDP message to the receivers.
 
 Linux server sending broadcast UDP packet (datagram):
+```node
 var dgram = require('dgram');
 var message = new Buffer("Some bytes");
 var client = dgram.createSocket("udp4");
 client.setBroadcast(true);
 client.send(message, 0, message.length, PORTnumber, "192.168.1.255");
-
+```
 NODEMCU UDP SERVER:
 http://esp8266tutorials.blogspot.com/2016/10/esp8266-udp-server-example.html
