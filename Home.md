@@ -13,4 +13,3 @@ This will allow to send commands to relays from the Linux Server through WIFI, t
 ## Replace Arduino YUN with nodeMCU
 nodeMCU is about 1/20 the cost of a YUN. By replacing I can cheaply have multiple RF-Rx which will allow me to receive LF Mood Switches more reliably.
 
-`questo e' una linea di codice`
