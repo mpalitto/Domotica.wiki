@@ -12,9 +12,12 @@ WiFi --> | ESP8285 --> UART --> EFM8 | --> RF
 
 ## Diagram
 ![image](https://github.com/mpalitto/Domotica/assets/7433768/a24a77d6-09f9-49ee-91bb-de9723d131b8)
+
 NOTA: La comunicazione tra ESP8285 e EFM8 Avviene mediante porta UART @ 19200 bit/s 8-N-1
 
 Vedi sotto per i codici che vengono trasmessi e ricevuti
+
+Reference: [sONOFF RF Bridge WIKI](https://wiki.iteadstudio.com/Sonoff_RF_Bridge_433)
 
 ## How it works
 ![image](https://github.com/mpalitto/Domotica/assets/7433768/bb37a57e-bc4c-48ff-8fb9-b91988b8be05)
