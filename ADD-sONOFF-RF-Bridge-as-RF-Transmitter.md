@@ -1,3 +1,14 @@
+## OPEN BOX
+![image](https://github.com/mpalitto/Domotica/assets/7433768/6519cc2b-84bf-4940-abf1-9a93a55413bd)
+
+## Diagram
+![image](https://github.com/mpalitto/Domotica/assets/7433768/a24a77d6-09f9-49ee-91bb-de9723d131b8)
+NOTA: La comunicazione tra ESP8285 e EFM8 Avviene mediante porta UART @ 19200 bit/s 8-N-1
+
+Vedi sotto per i codici che vengono trasmessi e ricevuti
+
+## How it works
+![image](https://github.com/mpalitto/Domotica/assets/7433768/bb37a57e-bc4c-48ff-8fb9-b91988b8be05)
 
 
 ### RF Universal Transeceive Module Serial Protocol
