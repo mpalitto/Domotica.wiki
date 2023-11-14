@@ -1,3 +1,12 @@
+# TRASFORMAZIONE del sONOFF Bridge in un RF-Gateway
+L'idea e' quella di riprogrammare l'ESP8285 per creare un ponte tra WiFi e RF
+
+WiFi --> sONOFF-RF-Bridge --> RF
+
+che piu' in dettaglio
+
+WiFi --> | ESP8285 --> UART --> EFM8 | --> RF
+
 ## OPEN BOX
 ![image](https://github.com/mpalitto/Domotica/assets/7433768/6519cc2b-84bf-4940-abf1-9a93a55413bd)
 
