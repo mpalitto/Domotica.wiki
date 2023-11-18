@@ -74,3 +74,43 @@ Each sONOFF have settings that can be changed like the PowerON state and timers.
 These will need to be stored in file.
 
 A regular socket will be used to get commands from command-line.
+
+## TROUBLESHOOTING
+* rock64 (192.168.1.11) is working as  Access Point.
+* A power sONOFF is connected with MAC: d0:27:00:07:55:fc (given by wifiAP-listClient.sh)
+* Monitor packets to/from sONOFF device `tcpdump --interface wlxc4e9840b09a5 -nn ether host d0:27:00:07:55:fc -A`
+
+```
+tcpdump: Initiates the packet capturing process.
+--interface wlxc4e9840b09a5: Specifies the network interface to listen on, in this case, "wlxc4e9840b09a5."
+-nn: These options disable DNS resolution (-n) and service name resolution (-nn), displaying numerical values instead of resolving them to names.
+ether host d0:27:00:07:55:fc: Specifies to filter and capture only the Ethernet packets where the source or destination MAC address matches "d0:27:00:07:55:fc."
+-A: This flag prints the packet data in ASCII, displaying the packet contents in a more readable format.
+```
+* Press on the sONOFF physical button to turn RELAY off
+* follows the packets capture
+```
+10:46:09.092310 IP 192.168.1.145.21248 > 18.196.59.155.8081: Flags [P.], seq 25405850:25406029, ack 3708434714, win 4820, length 179
+E....o............;.S........
+9.P...]...........{
+"userAgent":"device",
+"apikey":"57f28e88-bc59-44b3-a68e-7bc7fc93009c",
+"deviceid":"100003ac56",
+"action":"update",
+"params":{
+"switch":"off",
+"power":"0",
+"rssi":-65
+}
+}
+10:46:09.119038 IP 18.196.59.155.8081 > 192.168.1.145.21248: Flags [P.], seq 1:86, ack 179, win 56575, length 85
+E..}'v@.5..m..;.......S..
+9....MP........S{"error":0,"deviceid":"100003ac56","apikey":"57f28e88-bc59-44b3-a68e-7bc7fc93009c"}
+10:46:09.178812 IP 192.168.1.145.21248 > 18.196.59.155.8081: Flags [.], ack 86, win 4735, length 0
+E..(.p............;.S......M.
+9oP...W...
+```
+
+From which we can deduce:
+1. sONOFF IP Address: 192.168.1.145
+2. Cloud IP Address and Port: 18.196.59.155.8081
