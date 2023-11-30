@@ -29,12 +29,14 @@ listening CMD on port 9999
 # COLPO DI SCENA
 According to [DIY sONOFF 4 Developers](https://sonoff.tech/diy-developer/), it would be possible to set a sONOFF device into DIY mode.
 
-In this DIY mode the sONOFF device will broadcast its presence on the LAN and eventually will respond when interrogated about its services.
+In this DIY mode the sONOFF device will broadcast its presence on the LAN and eventually will respond when interrogated about its services (Multicast DNS).
 
-**Multicast Messaging**: Devices on the network periodically send out multicast messages to announce their presence and inquire about the identities of other devices. These messages are sent to a specific multicast address (224.0.0.251 for IPv4 or FF02::FB for IPv6) that all devices within the same network listen to.
+**Multicast Messaging**: Devices on the network periodically send out multicast messages to announce their presence, the devices receiving the message can update a local table containing IP address and domain name associated. A generic device can also send a queru and inquire about the identities of other devices in the LAN. These messages are sent to a specific multicast address and port (224.0.0.251 for IPv4 or FF02::FB for IPv6 on port 5353) that all devices within the same network listen to.
 
 An APP wishing to discover all sONOFF devices in its LAN can query for devices with service type **_ewelink._tcp** through the DNS PTR query.
 
-the default port for all these packets is 8081
+Normally the Multicast-DNS use multicast address and port (224.0.0.251 for IPv4 or FF02::FB for IPv6 on port 5353)
+
+the default port for all packet I see from TCPDUMP capture have port n. 8081
 
 Some interesting information can be found [Tasmota](https://tasmota.github.io/docs/Sonoff-DIY/)
