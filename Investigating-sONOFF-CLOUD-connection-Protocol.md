@@ -13,6 +13,13 @@ ether host d0:27:00:07:55:fc allows capture for the device with such MAC address
 ```
 source wifiAP-listClient.sh
 ```
+### IPTABLES - re-direct packet or make a packet copy 
+#### iptables Packet Traversal
+![image](https://github.com/mpalitto/Domotica/assets/7433768/c8267acd-7983-4b12-81cd-df0aca0bf878)
+![image](https://github.com/mpalitto/Domotica/assets/7433768/c07bfe43-c328-4004-8c71-f2833cba4044)
+![image](https://github.com/mpalitto/Domotica/assets/7433768/2f8c4c6d-c0ec-474a-972f-d5b187ddc0ce)
+![image](https://github.com/mpalitto/Domotica/assets/7433768/b6a374c7-8885-4067-a572-ca81d1ac7a4d)
+
 
 ## RUN PROXY
 ```
