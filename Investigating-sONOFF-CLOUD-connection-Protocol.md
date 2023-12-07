@@ -27,10 +27,52 @@ even if IP forwarding is enabled, Linux typically doesn’t forward packets with
 
 #### How do I redirect a DNS request coming from Wifi-interface to local host?
 ```
-iptables -t nat -A OUTPUT -p udp --dport 53 -j DNAT --to 127.0.0.1:53
-iptables -t nat -A OUTPUT -p tcp --dport 53 -j DNAT --to 127.0.0.1:53
+iptables -t nat -I PREROUTING -p udp --dport 53 -j DNAT --to 127.0.0.1:53
+iptables -t nat -I PREROUTING -p tcp --dport 53 -j DNAT --to 127.0.0.1:53
 ```
- 
+for some reason it is not replacing the IP address...
+
+taking another route by serving DNS server IP (192.168.200.1) using DHCP
+
+#### Configure DHCP Server
+# Path to dhcpd's config file (default: /etc/dhcp/dhcpd.conf).
+DHCPDv4_CONF=/etc/dhcp/dhcpd.conf
+#DHCPDv6_CONF=/etc/dhcp/dhcpd6.conf
+
+# Path to dhcpd's PID file (default: /var/run/dhcpd.pid).
+#DHCPDv4_PID=/var/run/dhcpd.pid
+#DHCPDv6_PID=/var/run/dhcpd6.pid
+
+# Additional options to start dhcpd with.
+#       Don't use options -cf or -pf here; use DHCPD_CONF/ DHCPD_PID instead
+#OPTIONS=""
+
+# On what interfaces should the DHCP server (dhcpd) serve DHCP requests?
+#       Separate multiple interfaces with spaces, e.g. "eth0 eth1".
+INTERFACESv4="wlxc4e9840b09a5"
+INTERFACESv6=""
+```
+
+assign IP-ADDR to WIFI interface: `ip addr add 192.168.200.1/24 brd + dev wlxc4e9840b09a5`
+
+# Configure DHCP service: `cat /etc/dhcp/dhcpd.conf`
+
+```
+# This is a very basic subnet declaration.
+
+subnet 192.168.200.0 netmask 255.255.255.0 {
+  range 192.168.200.2 192.168.200.253;
+  option subnet-mask 255.255.255.0;
+  option broadcast-address 192.168.200.255;
+  option routers 192.168.200.1;
+  option domain-name-servers 192.168.200.1;
+  authoritative;
+}
+```
+next step is to start HTTP/HTTPS server
+
+
+---------------------------------------------------------------
 ## RUN PROXY
 ```
 source run-serverJS.sh
