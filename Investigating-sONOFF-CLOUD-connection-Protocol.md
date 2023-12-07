@@ -20,7 +20,17 @@ source wifiAP-listClient.sh
 ![image](https://github.com/mpalitto/Domotica/assets/7433768/2f8c4c6d-c0ec-474a-972f-d5b187ddc0ce)
 ![image](https://github.com/mpalitto/Domotica/assets/7433768/b6a374c7-8885-4067-a572-ca81d1ac7a4d)
 
+#### How to forward traffic from Wifi-Interface LAN 192.168.100.0 to eth0 LAN 192.168.1.0?
+Simply turn on IP forwarding by setting `net.ipv4.ip_forward = 1` in `/etc/sysctl.conf`
 
+even if IP forwarding is enabled, Linux typically doesn’t forward packets with MAC or IP broadcast addresses between different LAN interfaces by default.
+
+#### How do I redirect a DNS request coming from Wifi-interface to local host?
+```
+iptables -t nat -A OUTPUT -p udp --dport 53 -j DNAT --to 127.0.0.1:53
+iptables -t nat -A OUTPUT -p tcp --dport 53 -j DNAT --to 127.0.0.1:53
+```
+ 
 ## RUN PROXY
 ```
 source run-serverJS.sh
