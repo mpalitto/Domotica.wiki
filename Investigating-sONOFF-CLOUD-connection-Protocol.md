@@ -74,6 +74,23 @@ subnet 192.168.200.0 netmask 255.255.255.0 {
   authoritative;
 }
 ```
+Now I am the DNS server... and I can tell the sONOFF that I am the cloud server...
+
+Here a [DNS Server using NodeJS](https://www.alibabacloud.com/knowledge/alicloudtop/write-a-dns-server-with-node-js) 
+
+here is the TCPDUMP capture that shows success:
+```
+14:57:04.531085 IP 192.168.200.3.4096 > 192.168.200.1.53: 37664+ A? eu-disp.coolkit.cc. (36)
+E..@......)O...........5.,Ce. ...........eu-disp.coolkit.cc.....
+14:57:04.537706 IP 192.168.200.1.53 > 192.168.200.3.4096: 37664 1/0/0 A 192.168.200.1 (52)
+E..P..@.@.s..........5...<w.. ...........eu-disp.coolkit.cc..............X......
+14:57:04.542380 IP 192.168.200.3.17872 > 192.168.200.1.443: Flags [S], seq 6518, win 5840, options [mss 1460], length 0
+```
+As we can see:
+* `...200.3` (sONOFF) requests IP address for `eu-disp.coolkit.cc`
+* the DNS server `...200.1` replies sending it own IP address `...200.1`
+* sONOFF sends a request to `...200.1` at port `443`/HTTPS
+
 next step is to start HTTP/HTTPS server
 
 
