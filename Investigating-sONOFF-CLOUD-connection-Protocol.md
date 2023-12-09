@@ -20,17 +20,24 @@ source wifiAP-listClient.sh
 ![image](https://github.com/mpalitto/Domotica/assets/7433768/2f8c4c6d-c0ec-474a-972f-d5b187ddc0ce)
 ![image](https://github.com/mpalitto/Domotica/assets/7433768/b6a374c7-8885-4067-a572-ca81d1ac7a4d)
 
-#### How to forward traffic from Wifi-Interface LAN 192.168.100.0 to eth0 LAN 192.168.1.0?
+#### How to forward traffic from Wifi-Interface LAN 192.168.200.0 to eth0 LAN 192.168.1.0?
 Simply turn on IP forwarding by setting `net.ipv4.ip_forward = 1` in `/etc/sysctl.conf`
 
 even if IP forwarding is enabled, Linux typically doesn’t forward packets with MAC or IP broadcast addresses between different LAN interfaces by default.
+
+#### How do I configure Port Address Translation on a Linux device?
+iptables -F; iptables -t nat -F; iptables -t mangle -F # Clear any pre-existing rules (F flush)
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE   # for all packets exiting from port eth0 execute PAT
+iptables -t filter -P FORWARD ACCEPT                   # enable packets to be forwarded from different interfaces
 
 #### How do I redirect a DNS request coming from Wifi-interface to local host?
 ```
 iptables -t nat -I PREROUTING -p udp --dport 53 -j DNAT --to 127.0.0.1:53
 iptables -t nat -I PREROUTING -p tcp --dport 53 -j DNAT --to 127.0.0.1:53
 ```
-for some reason it is not replacing the IP address...
+for some reason it is not replacing the IP address???... anyway if I capture traffic on interface loopback I don't get anything
+
+`tcpdump --interface lo -nn  -A`
 
 taking another route by serving DNS server IP (192.168.200.1) using DHCP
 
@@ -91,7 +98,7 @@ As we can see:
 * the DNS server `...200.1` replies sending it own IP address `...200.1`
 * sONOFF sends a request to `...200.1` at port `443`/HTTPS
 
-next step is to start HTTP/HTTPS server
+#### start HTTP/HTTPS server
 
 
 ---------------------------------------------------------------
