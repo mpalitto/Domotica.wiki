@@ -1,11 +1,13 @@
 - [Home](Home)
-- Getting Started
-    - [Introduction](Getting-Started-Introduction)
-    - [Installation](Getting-Started-Installation)
-- Tutorials
-    - [Tutorial 1](Tutorials-Tutorial-1)
-    - [Tutorial 2](Tutorials-Tutorial-2)
-        - [Step 1](Tutorials-Tutorial-2-Step-1)
-        - [Step 2](Tutorials-Tutorial-2-Step-2)
-- [FAQ](FAQ)
-- [Contact Us](Contact-Us)
+- In Use
+    - [NodeMCU RF-Rx](https://github.com/mpalitto/Domotica/wiki/Replace-Arduino-YUN-with-nodeMCU)
+- Work In Progress
+    - [sONOFF RF Bridge as RF-Tx](https://github.com/mpalitto/Domotica/wiki/ADD-sONOFF-RF-Bridge-as-RF-Transmitter)
+- HOWTOs
+    - [clone REPO sub-folder only](https://github.com/mpalitto/Domotica/wiki/clone-only-a-specific-subdirectory-from-a-GitHub-repository)
+    - [sONOFF-RF](https://github.com/mpalitto/Domotica/wiki/sONOFF)
+- Not used anymore
+    - [Arduino YUN setup](https://github.com/mpalitto/Domotica/wiki/Arduino-YUN-SETUP)
+- Studies
+    - [Replace sONOFF cloud server with local one](https://github.com/mpalitto/Domotica/wiki/Replace-sONOFF-cloud-server-with-local-one)
+        - [Investigating sONOFF CLOUD connection Protocol](https://github.com/mpalitto/Domotica/wiki/Investigating-sONOFF-CLOUD-connection-Protocol)
