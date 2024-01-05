@@ -1,15 +1,6 @@
 # DOMOTICA Release 2
-This is a TRANSFORMATION project as VERSION 1 has been running for about 2 years now....
-This will be Release 2.
+DOMOTICA Release 2 represents a significant shift, building upon the foundation of VERSION 1, which has been operational for approximately two years. In this iteration, marked as Release 2, the objectives are detailed in the README file.
 
-The Objectives for this release are stated in the README file.
+The strategic focus is paramount here. One major aspect involves the replacement of the sONOFF cloud server with a local server. This transition facilitates the direct transmission of commands to relays from the Linux Server via WIFI, rendering the SONOFF special edition (RF) unnecessary, along with the associated RF signal circuitry: Arduino UNO, RF-Tx, and RF Amplifier.
 
-Here I want to cover the strategy.
-
-## Replace sONOFF cloud server with local one.
-This will allow to send commands to relays from the Linux Server through WIFI, thus we won't need the SONOFF special edition(RF) and all the circuitry for transmitting the RF signal:
-* Arduino UNO + RF-Tx + RF Amplifier
-
-## Replace Arduino YUN with nodeMCU
-nodeMCU is about 1/20 the cost of a YUN. By replacing I can cheaply have multiple RF-Rx which will allow me to receive LF Mood Switches more reliably.
-
+Furthermore, the plan includes substituting the Arduino YUN with a nodeMCU. This shift significantly reduces costs, as the nodeMCU is approximately 1/20th the expense of a YUN. This alteration not only saves expenses but also enables the incorporation of multiple RF-Rx units, enhancing the reliability of LF Mood Switch reception at a minimal cost.
