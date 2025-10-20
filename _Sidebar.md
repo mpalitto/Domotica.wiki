@@ -3,6 +3,7 @@
     - [NodeMCU RF-Rx](https://github.com/mpalitto/Domotica/wiki/Replace-Arduino-YUN-with-nodeMCU)
 - Work In Progress
     - [sONOFF RF Bridge as RF-Tx](https://github.com/mpalitto/Domotica/wiki/ADD-sONOFF-RF-Bridge-as-RF-Transmitter)
+    - [Dual Channel (RF - WiFi) integration](https://github.com/mpalitto/Domotica/wiki/Dual%E2%80%90Channel-Smart-Switch-Coordination-Server-(RF---WiFi-Integration))
 - HOWTOs
     - [clone REPO sub-folder only](https://github.com/mpalitto/Domotica/wiki/clone-only-a-specific-subdirectory-from-a-GitHub-repository)
     - [sONOFF-RF](https://github.com/mpalitto/Domotica/wiki/sONOFF)
