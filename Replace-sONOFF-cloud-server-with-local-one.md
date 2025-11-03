@@ -36,6 +36,31 @@ Once the WS is established, a sequence of WS messages are exchanged to register 
 PHASE 4: COMMANDS
 in this state the sONOFF device is waiting for commands from server, and sending periodic state updates.
 
+API KEYs:
+INITIAL CONNECTION (with internet):
+1. Device → Proxy (register): "apikey": "b1a4c170..." (device's original)
+2. Proxy stores device's original apikey → cmd file
+3. Proxy → Device (register response): "apikey": "94ac51e5..." (proxyAPIKey)
+4. Device switches to proxyAPIKey for all future messages
+5. Device → Proxy (date/update/query): "apikey": "94ac51e5..." (proxyAPIKey)
+6. Proxy → Device (responses): "apikey": "94ac51e5..." (proxyAPIKey)
+
+PROXY → CLOUD (optional, separate):
+7. Proxy → Cloud (register): "apikey": "b1a4c170..." (device's original apikey)
+8. Cloud → Proxy: "apikey": "94ac51e5..." (cloud's apikey, might be different)
+9. Proxy ↔ Cloud: Uses cloud's apikey for heartbeats
+
+AFTER PROXY RESTART (no internet):
+1. Device → Proxy (register): "apikey": "94ac51e5..." (proxyAPIKey)
+2. Proxy accepts it (local control works!)
+3. No cloud connection needed
+
+AFTER PROXY RESTART (with internet):
+1. Device → Proxy (register): "apikey": "94ac51e5..." (proxyAPIKey)
+2. Proxy accepts it (local control works)
+3. Proxy → Cloud: Uses device's original apikey from cmd file
+4. Both local and remote control work
+
 CONSIDERATIONs:
 Since we want to use the same LINUX computer for DISPATCH server and for WS server, we need to necessarily use 2 different ports for the 2 servers.
 DISPATCH uses port 443 or 8080 depending on the sONOFF version.
