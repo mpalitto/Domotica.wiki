@@ -2,7 +2,7 @@
 - In Use
     - [NodeMCU RF-Rx](https://github.com/mpalitto/Domotica/wiki/Replace-Arduino-YUN-with-nodeMCU)
 - Work In Progress
-    - [sONOFF RF Bridge as RF-Tx](https://github.com/mpalitto/Domotica/wiki/ADD-sONOFF-RF-Bridge-as-RF-Transmitter)
+    - [sONOFF device <--> Proxy (local) <--> cloud server](https://github.com/mpalitto/Domotica/wiki/Replace-sONOFF-cloud-server-with-local-one)
     - [Dual Channel (RF - WiFi) integration](https://github.com/mpalitto/Domotica/wiki/Dual%E2%80%90Channel-Smart-Switch-Coordination-Server-(RF---WiFi-Integration))
 - HOWTOs
     - [clone REPO sub-folder only](https://github.com/mpalitto/Domotica/wiki/clone-only-a-specific-subdirectory-from-a-GitHub-repository)
@@ -10,6 +10,6 @@
 - Not used anymore
     - [Arduino YUN setup](https://github.com/mpalitto/Domotica/wiki/Arduino-YUN-SETUP)
 - Studies
+    - [sONOFF RF Bridge as RF-Tx](https://github.com/mpalitto/Domotica/wiki/ADD-sONOFF-RF-Bridge-as-RF-Transmitter)
     - [sONOFF protocol](https://github.com/mpalitto/Domotica/wiki/sONOFF-Protocol)
-    - [Replace sONOFF cloud server with local one](https://github.com/mpalitto/Domotica/wiki/Replace-sONOFF-cloud-server-with-local-one)
         - [Investigating sONOFF CLOUD connection Protocol](https://github.com/mpalitto/Domotica/wiki/Investigating-sONOFF-CLOUD-connection-Protocol)
