@@ -7,10 +7,9 @@ The relays during setup time get the address of the cloud server to connect to.
 when the sONOFF is turned on, it connects to the WIFI network and then will attempt to connect to the cloud server. If not connection to the cloud server is successful, the relay cannot be operated using WIFI.
 
 SOLUTION:
-* have all sONOFF connect to custom WIFI AP which is implemented by using a low cost Linux board and a WIFI usb adapter.
-* use IPTABLES to redirect received traffic to local address and port.
-* have a local server running on the Linux board to serve the sONOFF and give a local interface to switch the relay.
-* In order to keep the cellphone functionality in the case of available internet connection, we can simulate the sONOFF client and connect to the cloud server. This will allow the cloud server to send command which we can then forward to the sONOFF of interest, when sONOFF sends status to server (local) we forward it to the cloud server.
+* use local DNS and IPTABLES to redirect received traffic to local address and port.
+* have a local server running on the Linux SBC to serve the sONOFF and give a local interface to switch the relay.
+* In order to keep the cellphone functionality in case of internet connection  availabilty, the Proxy can pretend to be the sONOFF device and connect to the cloud server. This will allow the cloud server to send command which the Proxy will forward to the sONOFF of interest, when sONOFF sends status to Proxy server (local) it will forward it to the cloud server.
 
 SERVER IMPLEMENTATION:
 ANALISYS:
@@ -22,51 +21,78 @@ from which we can identify 4 phases:
 2. WEBSOCKET
 3. REGISTRATION
 4. COMMANDS
-
-PHASE 1: DISPATCH
-sONOFF send a POST HTTPS request to eu-disp.coolkit.cc
-from which receives the IP and PORT for the WebSocket (WS) server.
-
-PHASE 2: Establish WS connection
-according to the websocket standard.
-
-PHASE 3: REGISTRATION
-Once the WS is established, a sequence of WS messages are exchanged to register the sONOFF device with the server (see above link for details)
-
-PHASE 4: COMMANDS
-in this state the sONOFF device is waiting for commands from server, and sending periodic state updates.
-
-API KEYs MANAGEMENT:
-
-Proxy acts as LOCAL cloud server replacement:
-
-Device ↔ Proxy: Uses proxyAPIKey (local control, works without internet)
-Proxy ↔ Cloud: Uses device's original apikey (optional, only if internet available)
 ```
-INITIAL CONNECTION (with internet):
-1. Device → Proxy (register): "apikey": "b1a4c170..." (device's original)
-2. Proxy stores device's original apikey → cmd file
-3. Proxy → Device (register response): "apikey": "94ac51e5..." (proxyAPIKey)
-4. Device switches to proxyAPIKey for all future messages
-5. Device → Proxy (date/update/query): "apikey": "94ac51e5..." (proxyAPIKey)
-6. Proxy → Device (responses): "apikey": "94ac51e5..." (proxyAPIKey)
-
-PROXY → CLOUD (optional, separate):
-7. Proxy → Cloud (register): "apikey": "b1a4c170..." (device's original apikey)
-8. Cloud → Proxy: "apikey": "94ac51e5..." (cloud's apikey, might be different)
-9. Proxy ↔ Cloud: Uses cloud's apikey for heartbeats
-
-AFTER PROXY RESTART (no internet):
-1. Device → Proxy (register): "apikey": "94ac51e5..." (proxyAPIKey)
-2. Proxy accepts it (local control works!)
-3. No cloud connection needed
-
-AFTER PROXY RESTART (with internet):
-1. Device → Proxy (register): "apikey": "94ac51e5..." (proxyAPIKey)
-2. Proxy accepts it (local control works)
-3. Proxy → Cloud: Uses device's original apikey from cmd file
-4. Both local and remote control work
+Device Registration Flow:
+┌─────────────┐
+│   OFFLINE   │  Initial state
+└──────┬──────┘
+       │ dispatch request
+┌──────▼──────┐
+│   DISPATCH  │  Getting cloud server
+└──────┬──────┘
+       │ WebSocket opens
+┌──────▼──────┐
+│WS-CONNECTED │  Connected, sending registration
+└──────┬──────┘
+       │ send register message
+┌──────▼──────┐
+│ REGISTERED  │  Waiting for registration response
+└──────┬──────┘
+       │ registration success
+┌──────▼──────┐
+│   ONLINE    │  Fully operational
+└──────┬──────┘
+       │ connection lost
+┌──────▼──────┐
+│   OFFLINE   │  Disconnected
+└─────────────┘
+       │ auto-reconnect
+       └─────► (back to DISPATCH or WS-CONNECTED)
 ```
+Architecture: 
+
+The proxy creates TWO separate WebSocket connections:
+
+Device ←→ Proxy (local connection)
+
+Device uses proxyAPIKey
+Proxy handles protocol messages (register, date, query)
+Proxy responds to device directly and provides a cmd-line interface to send on/off commands
+
+If cloud server is availble once device is connected to proxy:
+Proxy ←connects→ Cloud (on behalf of device)
+
+Proxy PRETENDS to BE the device
+Proxy uses device's ORIGINAL apikey
+Proxy sends date requests every 33 minutes (mimics device keepalive)
+Proxy forwards state updates from device to cloud
+Proxy forwards commands from cloud to device
+
+So the flow is:
+
+Device Protocol Messages (date, query):
+
+Device → Proxy: "date request with proxyAPIKey"
+Proxy → Device: "date response with proxyAPIKey"
+Proxy also independently sends its own date requests to cloud (as if it were the device, with device apikey)
+Cloud → Proxy: "date response with cloud apikey"
+Proxy doesn't forward this to device (it's for the cloud connection keepalive)
+Device State Updates:
+
+Device → Proxy: "update switch=on with proxyAPIKey"
+Proxy → Device: "ACK with proxyAPIKey"
+Proxy → Cloud: "update switch=on with device apikey" (PROXIED - apikey changed)
+Cloud → Proxy: "ACK with cloud apikey"
+Proxy doesn't forward cloud ACK to device (device already got its ACK)
+Cloud Commands:
+
+User sends command via app
+Cloud → Proxy: "update switch=off with cloud apikey"
+Proxy → Device: "update switch=off with proxyAPIKey" (PROXIED - apikey changed)
+Device → Proxy: "ACK with proxyAPIKey"
+Proxy → Cloud: "ACK with cloud apikey" (PROXIED - apikey changed)
+
+The solution requires implementing a clear boundary where device date requests are intercepted and responded to locally, while maintaining a separate cloud connection for essential periodic updates.
 
 CONSIDERATIONs:
 Since we want to use the same LINUX computer for DISPATCH server and for WS server, we need to necessarily use 2 different ports for the 2 servers.
