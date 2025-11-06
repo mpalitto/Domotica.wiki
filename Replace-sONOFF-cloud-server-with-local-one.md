@@ -60,7 +60,7 @@ Proxy handles protocol messages (register, date, query)
 Proxy responds to device directly and provides a cmd-line interface to send on/off commands
 
 If cloud server is availble once device is connected to proxy:
-Proxy ←connects→ Cloud (on behalf of device)
+Proxy ← connects → Cloud (on behalf of device)
 
 Proxy PRETENDS to BE the device
 Proxy uses device's ORIGINAL apikey
@@ -70,28 +70,27 @@ Proxy forwards commands from cloud to device
 
 So the flow is:
 
+```
 Device Protocol Messages (date, query):
-
 Device → Proxy: "date request with proxyAPIKey"
 Proxy → Device: "date response with proxyAPIKey"
 Proxy also independently sends its own date requests to cloud (as if it were the device, with device apikey)
 Cloud → Proxy: "date response with cloud apikey"
 Proxy doesn't forward this to device (it's for the cloud connection keepalive)
-Device State Updates:
 
+Device State Updates:
 Device → Proxy: "update switch=on with proxyAPIKey"
 Proxy → Device: "ACK with proxyAPIKey"
 Proxy → Cloud: "update switch=on with device apikey" (PROXIED - apikey changed)
 Cloud → Proxy: "ACK with cloud apikey"
 Proxy doesn't forward cloud ACK to device (device already got its ACK)
-Cloud Commands:
 
-User sends command via app
+Cloud Commands: User sends command via app
 Cloud → Proxy: "update switch=off with cloud apikey"
 Proxy → Device: "update switch=off with proxyAPIKey" (PROXIED - apikey changed)
 Device → Proxy: "ACK with proxyAPIKey"
 Proxy → Cloud: "ACK with cloud apikey" (PROXIED - apikey changed)
-
+```
 The solution requires implementing a clear boundary where device date requests are intercepted and responded to locally, while maintaining a separate cloud connection for essential periodic updates.
 
 CONSIDERATIONs:
