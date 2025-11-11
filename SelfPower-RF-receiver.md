@@ -1,0 +1,1 @@
+![ESP-WROOM-32 PINOUT](https://ouilogique.com/pinouts/#pinout-esp32-wroom-32-38-pins)
