@@ -36,4 +36,6 @@ AGC_FREEZE = "10b" or "11b" to lock gain manually
 Optimal settings for OOK: AGCCTRL2,1,0 = 0x04, 0x00, 0x92
 FOC_LIMIT should be 0 for OOK
 ```
-To look into: [Cracking the Code of Kinetic RF Switches](https://oliver-hihn.de/blog/1743491646169-kinetic-switch-hack/)
+To look into: 
+* [Cracking the Code of Kinetic RF Switches](https://oliver-hihn.de/blog/1743491646169-kinetic-switch-hack/)
+* [brave search: cc1101 self powerd kinetc button](https://search.brave.com/search?q=cc1101+self+powerd+kinetc+button&summary=1&conversation=6613ca2e59a1e4ad339a67)
