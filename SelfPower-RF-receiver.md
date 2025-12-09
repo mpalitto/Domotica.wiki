@@ -39,3 +39,23 @@ FOC_LIMIT should be 0 for OOK
 To look into: 
 * [Cracking the Code of Kinetic RF Switches](https://oliver-hihn.de/blog/1743491646169-kinetic-switch-hack/)
 * [brave search: cc1101 self powerd kinetc button](https://search.brave.com/search?q=cc1101+self+powerd+kinetc+button&summary=1&conversation=6613ca2e59a1e4ad339a67)
+* [Universal Radio Hacker - YouTube video](https://youtu.be/kuubkTDAxwA?si=0J9csAm_uQS-lRsh) Using RTL-SDR for signal visualization and decoding
+* [Docker official URH image](https://hub.docker.com/r/jopohl/urh/)
+```
+short pulse = [H]33us + [L]99us
+long  pulse = [H]99us + [L]33us
+bit lenght  = 133 us
+frame start: [H]33us + [L]103ms
+
+Considering:
+short pulse = logic 1
+long  pulse = logic 0
+
+Button 1
+1010 1011 0110 1110 1101 1110
+
+Button 2
+1100 1100 1111 1111 0000 1110
+```
+
+From the 
