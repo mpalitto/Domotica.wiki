@@ -45,7 +45,7 @@ To look into:
 short pulse = [H]33us + [L]99us
 long  pulse = [H]99us + [L]33us
 bit lenght  = 133 us
-frame start: [H]33us + [L]103ms
+frame start: [H]33us + [L]1.03ms
 
 Considering:
 short pulse = logic 1
