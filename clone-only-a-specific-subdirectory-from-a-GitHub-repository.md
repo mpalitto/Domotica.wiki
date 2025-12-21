@@ -1,41 +1,50 @@
-# clone only a specific subdirectory from a GitHub repository
-To clone only a specific subdirectory from a GitHub repository using the command line, you can utilize the --depth=1 flag along with git sparse-checkout. Here's a step-by-step guide:
+What you are trying to do is called a sparse checkout, and that feature was added in Git 1.7.0 (Feb. 2012). The steps to do a sparse clone are as follows:
+```
+mkdir <repo>
+cd <repo>
+git init
+git remote add -f origin <url>
+```
+This creates an empty repository with your remote, and fetches all objects but doesn't check them out. Then do:
+```
+git config core.sparseCheckout true
+```
+Now you need to define which files/folders you want to actually check out. This is done by listing them in .git/info/sparse-checkout, eg:
+```
+echo "some/dir/" >> .git/info/sparse-checkout
+echo "another/sub/tree" >> .git/info/sparse-checkout
+```
+Last but not least, update your empty repo with the state from the remote:
 
+git pull origin master
 
-### Method 1: Using Sparse Checkout
+You will now have files "checked out" for some/dir and another/sub/tree on your file system (with those paths still), and no other paths present.
 
-1. **Clone the Repository**:
-   Clone the repository without checking out any files initially.
+You might want to have a look at the extended tutorial and you should probably read the official documentation for sparse checkout and read-tree.
 
-    ```bash
-    git clone --no-checkout --depth=1 <repository_url>
-    ```
+As a function:
+```
+function git_sparse_clone() (
+  rurl="$1" localdir="$2" && shift 2
 
-2. **Enter the Directory**:
-   Move into the newly cloned repository.
+  mkdir -p "$localdir"
+  cd "$localdir"
 
-    ```bash
-    cd <repository_name>
-    ```
+  git init
+  git remote add -f origin "$rurl"
 
-3. **Enable Sparse Checkout**:
-   Enable sparse checkout mode.
+  git config core.sparseCheckout true
 
-    ```bash
-    git sparse-checkout init
-    ```
+  # Loops over remaining args
+  for i; do
+    echo "$i" >> .git/info/sparse-checkout
+  done
 
-4. **Specify the Subdirectory**:
-   Specify the subdirectory you want to clone.
-
-    ```bash
-    git sparse-checkout set <subdirectory_path>
-    ```
-
-5. **Fetch the Files**:
-   Fetch the files from the remote repository.
-
-    ```bash
-    git pull origin main
-    ```
-   (Replace `main` with your branch name if it's different.)
+  git pull origin master
+)
+```
+Usage:
+```
+git_sparse_clone "http://github.com/tj/n" "./local/location" "/bin"
+```
+Note that this will still download the whole repository from the server – only the checkout is reduced in size. 
