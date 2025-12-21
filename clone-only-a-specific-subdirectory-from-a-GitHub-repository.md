@@ -48,3 +48,8 @@ Usage:
 git_sparse_clone "http://github.com/tj/n" "./local/location" "/bin"
 ```
 Note that this will still download the whole repository from the server – only the checkout is reduced in size. 
+
+Reattach to the origin/master branch
+```
+git reset --hard origin/master
+```
