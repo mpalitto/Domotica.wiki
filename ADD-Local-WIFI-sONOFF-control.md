@@ -1,5 +1,5 @@
 OBJECTIVE:
-sONOFF cloud server and APP are very useful for operating the relay using WIFI, but it would be nice to operate the relay through WIFI even when connection to the internet is not available.
+sONOFF cloud server and APP are very useful for operating the relay using WIFI, but it would be nice to operate the relay through WIFI locally, even when connection to the internet is not available.
 The idea is to replace the cloud server with a local one without the sONOFF relay knowing it.
 
 PROBLEM:
