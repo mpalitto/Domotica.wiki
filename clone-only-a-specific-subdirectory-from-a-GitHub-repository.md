@@ -16,12 +16,18 @@ echo "another/sub/tree" >> .git/info/sparse-checkout
 ```
 Last but not least, update your empty repo with the state from the remote:
 
-git pull origin master
+`git pull origin master`
 
 You will now have files "checked out" for some/dir and another/sub/tree on your file system (with those paths still), and no other paths present.
 
 You might want to have a look at the extended tutorial and you should probably read the official documentation for sparse checkout and read-tree.
 
+If you want to add another folder to the local checkout:
+```
+echo "another/folder/" >> .git/info/sparse-checkout
+git read-tree -mu HEAD
+git pull origin master
+```
 As a function:
 ```
 function git_sparse_clone() (
