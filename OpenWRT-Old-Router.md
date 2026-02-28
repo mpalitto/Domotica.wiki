@@ -151,3 +151,24 @@ dhcp-mac=set:iot,D0:27:00:*:*:*
 # Force all DNS for IoT devices to 192.168.1.11
 address=/#/192.168.1.11
 ```
+
+root@OpenWrt:~# cat /etc/firewall.user 
+
+```
+# This file is interpreted as shell script.
+# Put your custom iptables rules here, they will
+# be executed with each firewall (re-)start.
+
+# Internal uci firewall chains are flushed and recreated on reload, so
+# put custom rules into the root chains e.g. INPUT or FORWARD or into the
+# special user chains, e.g. input_wan_rule or postrouting_lan_rule.
+
+# Redirect DNS for Sonoffs (DHCP 100-199)
+iptables -t nat -A PREROUTING -i br-lan -p udp --dport 53 \
+  -m iprange --src-range 192.168.1.100-192.168.1.199 \
+  -j REDIRECT --to-ports 53
+
+iptables -t nat -A PREROUTING -i br-lan -p tcp --dport 53 \
+  -m iprange --src-range 192.168.1.100-192.168.1.199 \
+  -j REDIRECT --to-ports 53
+```
