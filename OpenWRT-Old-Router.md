@@ -46,7 +46,8 @@ config switch_vlan
 	option ports '0 8t'
 
 config switch_vlan
-
+```
+```
 root@OpenWrt:~# cat /etc/config/dhcp
 config dnsmasq
     option domainneeded '1'
@@ -95,4 +96,54 @@ config odhcpd 'odhcpd'
     option maindhcp '0'
     option leasefile '/tmp/hosts/odhcpd'
     option leasetrigger '/usr/sbin/odhcpd-update'
+```
+```
+root@OpenWrt:~# cat /etc/dnsmasq.conf
+cat: can't open '/etc/dnsmasq.sconf': No such file or directory
+root@OpenWrt:~# cat /etc/dnsmasq.conf
+# Change the following lines if you want dnsmasq to serve SRV
+# records.
+# You may add multiple srv-host lines.
+# The fields are <name>,<target>,<port>,<priority>,<weight>
+
+# A SRV record sending LDAP for the example.com domain to
+# ldapserver.example.com port 289
+#srv-host=_ldap._tcp.example.com,ldapserver.example.com,389
+
+# Two SRV records for LDAP, each with different priorities
+#srv-host=_ldap._tcp.example.com,ldapserver.example.com,389,1
+#srv-host=_ldap._tcp.example.com,ldapserver.example.com,389,2
+
+# A SRV record indicating that there is no LDAP server for the domain
+# example.com
+#srv-host=_ldap._tcp.example.com
+
+# The following line shows how to make dnsmasq serve an arbitrary PTR
+# record. This is useful for DNS-SD.
+# The fields are <name>,<target>
+#ptr-record=_http._tcp.dns-sd-services,"New Employee Page._http._tcp.dns-sd-services"
+
+# Change the following lines to enable dnsmasq to serve TXT records.
+# These are used for things like SPF and zeroconf.
+# The fields are <name>,<text>,<text>...
+
+#Example SPF.
+#txt-record=example.com,"v=spf1 a -all"
+
+#Example zeroconf
+#txt-record=_http._tcp.example.com,name=value,paper=A4
+
+# Provide an alias for a "local" DNS name. Note that this _only_ works
+# for targets which are names from DHCP or /etc/hosts. Give host
+# "bert" another name, bertrand
+# The fields are <cname>,<target>
+#cname=bertand,bert
+
+dhcp-range=tag:iot,192.168.1.100,192.168.1.199,12h
+dhcp-range=tag:main,192.168.1.200,192.168.1.240,12h
+
+dhcp-mac=set:iot,D0:27:00:*:*:*
+
+# Force all DNS for IoT devices to 192.168.1.11
+address=/#/192.168.1.11
 ```
