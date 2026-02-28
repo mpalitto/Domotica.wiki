@@ -149,7 +149,7 @@ dhcp-range=tag:main,192.168.1.200,192.168.1.240,12h
 dhcp-mac=set:iot,D0:27:00:*:*:*
 
 # Force all DNS for IoT devices to 192.168.1.11
-address=/#/192.168.1.11
+dhcp-option=tag:iot,6,192.168.1.11
 ```
 
 root@OpenWrt:~# cat /etc/firewall.user 
