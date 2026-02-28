@@ -1,9 +1,9 @@
 ```
 alias openwrt='ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa root@192.168.1.1'
 ```
-```
-
 root@OpenWrt:~# cat /etc/config/network 
+
+```
 
 config interface 'loopback'
 	option ifname 'lo'
@@ -47,8 +47,10 @@ config switch_vlan
 
 config switch_vlan
 ```
-```
+
 root@OpenWrt:~# cat /etc/config/dhcp
+
+```
 config dnsmasq
     option domainneeded '1'
     option boguspriv '1'
@@ -97,8 +99,10 @@ config odhcpd 'odhcpd'
     option leasefile '/tmp/hosts/odhcpd'
     option leasetrigger '/usr/sbin/odhcpd-update'
 ```
-```
+
 root@OpenWrt:~# cat /etc/dnsmasq.conf
+
+```
 cat: can't open '/etc/dnsmasq.sconf': No such file or directory
 root@OpenWrt:~# cat /etc/dnsmasq.conf
 # Change the following lines if you want dnsmasq to serve SRV
