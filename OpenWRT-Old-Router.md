@@ -1,4 +1,8 @@
 ```
+alias openwrt='ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa root@192.168.1.1'
+```
+```
+
 root@OpenWrt:~# cat /etc/config/network 
 
 config interface 'loopback'
